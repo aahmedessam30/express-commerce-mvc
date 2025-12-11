@@ -1,0 +1,214 @@
+// ==============================================
+// LAYOUT - Footer
+// ==============================================
+
+@use '../abstracts' as *;
+
+.main-footer {
+    background: $secondary;
+    color: rgba($white, 0.9);
+    padding: $spacing-2xl 0 $spacing-lg;
+    margin-top: auto;
+
+    &__container {
+        @include container;
+    }
+
+    &__grid {
+        @include grid-layout(4, $spacing-xl);
+        margin-bottom: $spacing-xl;
+
+        @include respond-to(tablet) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @include respond-to(mobile) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__section {
+        h4 {
+            color: $white;
+            font-size: $font-lg;
+            font-weight: $font-semibold;
+            margin-bottom: $spacing-md;
+            position: relative;
+            padding-bottom: $spacing-sm;
+
+            &::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 40px;
+                height: 2px;
+                background: $primary;
+            }
+        }
+
+        p {
+            line-height: $line-height-relaxed;
+            font-size: $font-sm;
+            color: rgba($white, 0.7);
+        }
+    }
+
+    &__brand {
+        display: flex;
+        align-items: center;
+        gap: $spacing-sm;
+        margin-bottom: $spacing-md;
+        color: $white;
+        font-size: $font-xl;
+        font-weight: $font-bold;
+
+        i {
+            color: $primary;
+        }
+    }
+
+    &__links {
+        list-style: none;
+
+        li {
+            margin-bottom: $spacing-xs;
+        }
+
+        a {
+            color: rgba($white, 0.7);
+            text-decoration: none;
+            font-size: $font-sm;
+            transition: $transition-base;
+            display: inline-flex;
+            align-items: center;
+            gap: $spacing-xs;
+
+            &:hover {
+                color: $primary;
+                padding-left: $spacing-xs;
+            }
+
+            i {
+                font-size: $font-xs;
+            }
+        }
+    }
+
+    &__contact {
+        list-style: none;
+
+        li {
+            display: flex;
+            align-items: flex-start;
+            gap: $spacing-sm;
+            margin-bottom: $spacing-sm;
+            color: rgba($white, 0.7);
+            font-size: $font-sm;
+
+            i {
+                color: $primary;
+                width: 20px;
+                text-align: center;
+                margin-top: 2px;
+            }
+        }
+    }
+
+    &__social {
+        display: flex;
+        gap: $spacing-sm;
+
+        a {
+            width: 40px;
+            height: 40px;
+            border-radius: $border-radius-full;
+            background: rgba($white, 0.1);
+            color: $white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: $transition-base;
+            text-decoration: none;
+
+            &:hover {
+                background: $primary;
+                transform: translateY(-3px);
+            }
+        }
+    }
+
+    &__newsletter {
+        &-text {
+            font-size: $font-sm;
+            color: rgba($white, 0.7);
+            margin-bottom: $spacing-md;
+        }
+    }
+
+    &__newsletter-form {
+        display: flex;
+        gap: $spacing-xs;
+
+        input {
+            flex: 1;
+            padding: $spacing-sm $spacing-md;
+            border: none;
+            border-radius: $border-radius-md;
+            background: rgba($white, 0.1);
+            color: $white;
+            font-size: $font-sm;
+
+            &::placeholder {
+                color: rgba($white, 0.5);
+            }
+
+            &:focus {
+                outline: none;
+                background: rgba($white, 0.15);
+            }
+        }
+
+        button {
+            @include button-base;
+            padding: $spacing-sm $spacing-md;
+            background: $primary;
+            color: $white;
+            white-space: nowrap;
+
+            &:hover {
+                background: $primary-dark;
+            }
+        }
+    }
+
+    &__bottom {
+        border-top: 1px solid rgba($white, 0.1);
+        padding-top: $spacing-lg;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: $spacing-md;
+
+        @include respond-to(mobile) {
+            flex-direction: column;
+            text-align: center;
+        }
+    }
+
+    &__copyright {
+        font-size: $font-sm;
+        color: rgba($white, 0.6);
+    }
+
+    &__payments {
+        display: flex;
+        gap: $spacing-sm;
+
+        i {
+            font-size: $font-2xl;
+            color: rgba($white, 0.6);
+        }
+    }
+}

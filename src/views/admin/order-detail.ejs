@@ -1,0 +1,165 @@
+<%- include('../includes/admin/head.ejs') %>
+    </head>
+
+    <body class="page-wrapper">
+        <%- include('../includes/admin/nav.ejs') %>
+
+            <main class="main-content">
+                <div class="container">
+                    <div class="admin-page-header">
+                        <div>
+                            <a href="/admin/orders" class="btn btn--outline-secondary btn--sm">
+                                <i class="fas fa-arrow-left"></i> Back to Orders
+                            </a>
+                            <h1 class="admin-page-header__title">Order #<%= order.id %>
+                            </h1>
+                        </div>
+                        <span
+                            class="badge badge--<%= order.status === 'delivered' ? 'success' : order.status === 'cancelled' ? 'danger' : order.status === 'shipped' ? 'info' : 'warning' %> badge--lg">
+                            <%= order.status.charAt(0).toUpperCase() + order.status.slice(1) %>
+                        </span>
+                    </div>
+
+                    <div class="grid--3" style="margin-bottom: 2rem;">
+                        <!-- Order Info -->
+                        <div class="card">
+                            <div class="card__header">
+                                <h3 class="card__title"><i class="fas fa-info-circle"></i> Order Information</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="info-list">
+                                    <div class="info-list__item">
+                                        <span class="info-list__label">Order ID</span>
+                                        <span class="info-list__value">#<%= order.id %></span>
+                                    </div>
+                                    <div class="info-list__item">
+                                        <span class="info-list__label">Date</span>
+                                        <span class="info-list__value">
+                                            <%= new Date(order.createdAt).toLocaleString() %>
+                                        </span>
+                                    </div>
+                                    <div class="info-list__item">
+                                        <span class="info-list__label">Payment</span>
+                                        <span class="info-list__value">
+                                            <%= order.paymentMethod==='cod' ? 'Cash on Delivery' : order.paymentMethod
+                                                %>
+                                        </span>
+                                    </div>
+                                    <div class="info-list__item">
+                                        <span class="info-list__label">Total</span>
+                                        <span class="info-list__value"><strong>$<%=
+                                                    parseFloat(order.totalPrice).toFixed(2) %></strong></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Customer Info -->
+                        <div class="card">
+                            <div class="card__header">
+                                <h3 class="card__title"><i class="fas fa-user"></i> Customer Information</h3>
+                            </div>
+                            <div class="card__body">
+                                <div class="info-list">
+                                    <div class="info-list__item">
+                                        <span class="info-list__label">Name</span>
+                                        <span class="info-list__value">
+                                            <%= order.shippingInfo.name %>
+                                        </span>
+                                    </div>
+                                    <div class="info-list__item">
+                                        <span class="info-list__label">Email</span>
+                                        <span class="info-list__value">
+                                            <%= order.shippingInfo.email %>
+                                        </span>
+                                    </div>
+                                    <div class="info-list__item">
+                                        <span class="info-list__label">Address</span>
+                                        <span class="info-list__value">
+                                            <%= order.shippingInfo.address %>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Update Status -->
+                        <div class="card">
+                            <div class="card__header">
+                                <h3 class="card__title"><i class="fas fa-edit"></i> Update Status</h3>
+                            </div>
+                            <div class="card__body">
+                                <form action="/admin/orders/<%= order.id %>/status" method="POST">
+                                    <div class="form-group">
+                                        <label class="form-label" for="status">Order Status</label>
+                                        <select name="status" id="status" class="form-select">
+                                            <option value="pending" <%=order.status==='pending' ? 'selected' : '' %>
+                                                >Pending</option>
+                                            <option value="processing" <%=order.status==='processing' ? 'selected' : ''
+                                                %>>Processing</option>
+                                            <option value="shipped" <%=order.status==='shipped' ? 'selected' : '' %>
+                                                >Shipped</option>
+                                            <option value="delivered" <%=order.status==='delivered' ? 'selected' : '' %>
+                                                >Delivered</option>
+                                            <option value="cancelled" <%=order.status==='cancelled' ? 'selected' : '' %>
+                                                >Cancelled</option>
+                                        </select>
+                                    </div>
+                                    <button type="submit" class="btn btn--primary btn--block">
+                                        <i class="fas fa-save"></i> Update Status
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Items -->
+                    <div class="card">
+                        <div class="card__header">
+                            <h3 class="card__title"><i class="fas fa-shopping-cart"></i> Order Items</h3>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Price</th>
+                                        <th>Quantity</th>
+                                        <th>Subtotal</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <% order.items.forEach(item=> { %>
+                                        <tr>
+                                            <td>
+                                                <div style="display: flex; align-items: center; gap: 1rem;">
+                                                    <img src="<%= item.imageUrl %>" alt="<%= item.title %>"
+                                                        style="width: 50px; height: 50px; object-fit: cover; border-radius: 8px;">
+                                                    <span>
+                                                        <%= item.title %>
+                                                    </span>
+                                                </div>
+                                            </td>
+                                            <td>$<%= parseFloat(item.price).toFixed(2) %>
+                                            </td>
+                                            <td>
+                                                <%= item.quantity %>
+                                            </td>
+                                            <td><strong>$<%= (parseFloat(item.price) * item.quantity).toFixed(2) %>
+                                                        </strong></td>
+                                        </tr>
+                                        <% }) %>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td colspan="3" style="text-align: right;"><strong>Total:</strong></td>
+                                        <td><strong>$<%= parseFloat(order.totalPrice).toFixed(2) %></strong></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <%- include('../includes/admin/end.ejs') %>

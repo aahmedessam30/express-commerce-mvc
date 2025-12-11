@@ -1,0 +1,281 @@
+// ==============================================
+// PAGES - Error Pages (404, 500, etc.)
+// ==============================================
+
+@use 'sass:color';
+@use '../abstracts' as *;
+
+.error-page {
+    min-height: 100vh;
+    @include flex-center;
+    flex-direction: column;
+    padding: $spacing-xl;
+    background: linear-gradient(135deg, $bg-light 0%, $white 100%);
+    text-align: center;
+
+    &__container {
+        max-width: 600px;
+    }
+
+    &__illustration {
+        margin-bottom: $spacing-xl;
+
+        svg {
+            max-width: 400px;
+            height: auto;
+        }
+    }
+
+    &__code {
+        font-size: 8rem;
+        font-weight: $font-bold;
+        line-height: 1;
+        background: linear-gradient(135deg, $primary 0%, $primary-dark 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: $spacing-md;
+
+        @include respond-to(mobile) {
+            font-size: 5rem;
+        }
+    }
+
+    &__title {
+        font-size: $font-3xl;
+        font-weight: $font-bold;
+        color: $text-primary;
+        margin-bottom: $spacing-md;
+
+        @include respond-to(mobile) {
+            font-size: $font-2xl;
+        }
+    }
+
+    &__description {
+        font-size: $font-lg;
+        color: $text-muted;
+        margin-bottom: $spacing-xl;
+        line-height: $line-height-relaxed;
+    }
+
+    &__actions {
+        display: flex;
+        justify-content: center;
+        gap: $spacing-md;
+        flex-wrap: wrap;
+    }
+
+    &__search {
+        max-width: 400px;
+        margin: $spacing-xl auto 0;
+    }
+
+    &__links {
+        margin-top: $spacing-2xl;
+        padding-top: $spacing-xl;
+        border-top: 1px solid $border-light;
+
+        h4 {
+            font-size: $font-base;
+            color: $text-muted;
+            margin-bottom: $spacing-md;
+        }
+
+        ul {
+            display: flex;
+            justify-content: center;
+            gap: $spacing-lg;
+            list-style: none;
+            flex-wrap: wrap;
+
+            a {
+                color: $primary;
+                text-decoration: none;
+
+                &:hover {
+                    text-decoration: underline;
+                }
+            }
+        }
+    }
+}
+
+// 404 Specific
+.error-404 {
+    .error-page__code {
+        position: relative;
+
+        &::before {
+            content: '4';
+            position: absolute;
+            left: -20%;
+            opacity: 0.1;
+            font-size: 12rem;
+
+            @include respond-to(mobile) {
+                display: none;
+            }
+        }
+
+        &::after {
+            content: '4';
+            position: absolute;
+            right: -20%;
+            opacity: 0.1;
+            font-size: 12rem;
+
+            @include respond-to(mobile) {
+                display: none;
+            }
+        }
+    }
+}
+
+// 500 Specific
+.error-500 {
+    .error-page__illustration {
+        color: $danger;
+        font-size: 6rem;
+        animation: shake 0.5s ease-in-out;
+    }
+}
+
+// Maintenance Page
+.maintenance-page {
+    @extend .error-page;
+    background: linear-gradient(135deg, $secondary 0%, color.adjust($secondary, $lightness: -10%) 100%);
+
+    .error-page__code,
+    .error-page__title {
+        color: $white;
+        -webkit-text-fill-color: $white;
+    }
+
+    .error-page__description {
+        color: rgba($white, 0.7);
+    }
+
+    &__progress {
+        max-width: 400px;
+        margin: 0 auto $spacing-xl;
+    }
+
+    &__countdown {
+        display: flex;
+        justify-content: center;
+        gap: $spacing-lg;
+        margin-bottom: $spacing-xl;
+    }
+
+    &__countdown-item {
+        text-align: center;
+
+        span {
+            display: block;
+            font-size: $font-3xl;
+            font-weight: $font-bold;
+            color: $white;
+            background: rgba($white, 0.1);
+            padding: $spacing-md $spacing-lg;
+            border-radius: $border-radius-md;
+            margin-bottom: $spacing-xs;
+        }
+
+        small {
+            color: rgba($white, 0.6);
+            text-transform: uppercase;
+            font-size: $font-xs;
+            letter-spacing: 1px;
+        }
+    }
+
+    &__subscribe {
+        max-width: 400px;
+        margin: 0 auto;
+
+        p {
+            color: rgba($white, 0.7);
+            margin-bottom: $spacing-md;
+        }
+    }
+
+    &__form {
+        display: flex;
+        gap: $spacing-xs;
+
+        input {
+            flex: 1;
+        }
+    }
+}
+
+// Coming Soon Page
+.coming-soon-page {
+    @extend .maintenance-page;
+
+    &__features {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: $spacing-lg;
+        margin-top: $spacing-2xl;
+        text-align: center;
+
+        @include respond-to(mobile) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__feature {
+        padding: $spacing-lg;
+
+        i {
+            font-size: $font-3xl;
+            color: $primary;
+            margin-bottom: $spacing-md;
+        }
+
+        h4 {
+            color: $white;
+            margin-bottom: $spacing-xs;
+        }
+
+        p {
+            color: rgba($white, 0.6);
+            font-size: $font-sm;
+        }
+    }
+
+    &__social {
+        margin-top: $spacing-xl;
+
+        p {
+            color: rgba($white, 0.6);
+            margin-bottom: $spacing-md;
+        }
+
+        a {
+            display: inline-flex;
+            width: 50px;
+            height: 50px;
+            border-radius: $border-radius-full;
+            background: rgba($white, 0.1);
+            color: $white;
+            margin: 0 $spacing-xs;
+            @include flex-center;
+            font-size: $font-xl;
+            transition: $transition-base;
+
+            &:hover {
+                background: $primary;
+                transform: translateY(-3px);
+            }
+        }
+    }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}

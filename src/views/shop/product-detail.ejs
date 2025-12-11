@@ -1,0 +1,64 @@
+<%- include('../includes/head.ejs') %>
+    </head>
+
+    <body class="page-wrapper">
+        <%- include('../includes/nav.ejs') %>
+
+            <main class="main-content">
+                <div class="container">
+                    <div class="product-detail">
+                        <div class="product-detail__container">
+                            <!-- Product Gallery -->
+                            <div class="product-gallery">
+                                <div class="product-gallery__main">
+                                    <img src="<%= product.imageUrl %>" alt="<%= product.title %>">
+                                </div>
+                            </div>
+
+                            <!-- Product Info -->
+                            <div class="product-info">
+                                <span class="product-info__category">Product</span>
+
+                                <h1 class="product-info__title">
+                                    <%= product.title %>
+                                </h1>
+
+                                <div class="product-info__price">
+                                    <span class="product-info__price-current">$<%= parseFloat(product.price).toFixed(2)
+                                            %></span>
+                                </div>
+
+                                <p class="product-info__description">
+                                    <%= product.description %>
+                                </p>
+
+                                <div
+                                    class="product-info__stock product-info__stock--<%= product.count > 5 ? 'in-stock' : product.count > 0 ? 'low-stock' : 'out-of-stock' %>">
+                                    <i class="fas fa-<%= product.count > 0 ? 'check-circle' : 'times-circle' %>"></i>
+                                    <span>
+                                        <%= product.count> 0 ? product.count + ' in stock' : 'Out of stock' %>
+                                    </span>
+                                </div>
+
+                                <div class="product-actions">
+                                    <form action="/cart/add-item" method="POST" style="flex: 1;">
+                                        <input type="hidden" name="productId" value="<%= product.id %>">
+                                        <button type="submit" class="btn btn--primary btn--block" <%=product.count===0
+                                            ? 'disabled' : '' %>>
+                                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                                        </button>
+                                    </form>
+                                </div>
+
+                                <div class="product-meta">
+                                    <a href="/products" class="btn btn--outline-secondary btn--sm">
+                                        <i class="fas fa-arrow-left"></i> Back to Products
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <%- include('../includes/end.ejs') %>

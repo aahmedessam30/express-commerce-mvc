@@ -1,0 +1,470 @@
+// ==============================================
+// PAGES - Checkout
+// ==============================================
+
+@use '../abstracts' as *;
+
+.checkout-page {
+    padding: $spacing-xl 0;
+
+    &__container {
+        display: grid;
+        grid-template-columns: 1fr 400px;
+        gap: $spacing-xl;
+        align-items: start;
+
+        @include respond-to(tablet) {
+            grid-template-columns: 1fr;
+        }
+    }
+}
+
+// Checkout Steps
+.checkout-steps {
+    display: flex;
+    justify-content: center;
+    margin-bottom: $spacing-2xl;
+    padding: 0 $spacing-md;
+
+    @include respond-to(mobile) {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+.checkout-step {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+
+    &__number {
+        width: 40px;
+        height: 40px;
+        border-radius: $border-radius-full;
+        background: $bg-light;
+        border: 2px solid $border-color;
+        color: $text-muted;
+        font-weight: $font-bold;
+        @include flex-center;
+        transition: $transition-base;
+    }
+
+    &__label {
+        font-weight: $font-medium;
+        color: $text-muted;
+
+        @include respond-to(mobile) {
+            display: none;
+        }
+    }
+
+    &__line {
+        width: 100px;
+        height: 2px;
+        background: $border-color;
+        margin: 0 $spacing-md;
+
+        @include respond-to(tablet) {
+            width: 50px;
+        }
+
+        @include respond-to(mobile) {
+            width: 2px;
+            height: 30px;
+            margin: $spacing-sm 0;
+        }
+    }
+
+    // States
+    &--active {
+        .checkout-step__number {
+            background: $primary;
+            border-color: $primary;
+            color: $white;
+        }
+
+        .checkout-step__label {
+            color: $primary;
+        }
+    }
+
+    &--completed {
+        .checkout-step__number {
+            background: $success;
+            border-color: $success;
+            color: $white;
+        }
+
+        .checkout-step__label {
+            color: $success;
+        }
+
+        .checkout-step__line {
+            background: $success;
+        }
+    }
+}
+
+// Checkout Form
+.checkout-form {
+    @include card;
+
+    &__section {
+        padding: $spacing-xl;
+        border-bottom: 1px solid $border-light;
+
+        &:last-child {
+            border-bottom: none;
+        }
+    }
+
+    &__title {
+        font-size: $font-lg;
+        font-weight: $font-semibold;
+        margin-bottom: $spacing-lg;
+        display: flex;
+        align-items: center;
+        gap: $spacing-sm;
+
+        i {
+            color: $primary;
+        }
+    }
+
+    &__row {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: $spacing-md;
+
+        @include respond-to(mobile) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__actions {
+        display: flex;
+        justify-content: space-between;
+        gap: $spacing-md;
+        padding: $spacing-xl;
+
+        @include respond-to(mobile) {
+            flex-direction: column;
+        }
+
+        .btn {
+            min-width: 150px;
+        }
+    }
+}
+
+// Shipping Methods
+.shipping-methods {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+}
+
+.shipping-method {
+    display: flex;
+    align-items: flex-start;
+    gap: $spacing-md;
+    padding: $spacing-md;
+    border: 2px solid $border-color;
+    border-radius: $border-radius-md;
+    cursor: pointer;
+    transition: $transition-base;
+
+    &:hover {
+        border-color: $primary-light;
+    }
+
+    &--selected {
+        border-color: $primary;
+        background: $primary-light;
+    }
+
+    input[type="radio"] {
+        margin-top: 3px;
+    }
+
+    &__content {
+        flex: 1;
+    }
+
+    &__title {
+        font-weight: $font-semibold;
+        margin-bottom: $spacing-xs;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    &__price {
+        color: $primary;
+        font-weight: $font-bold;
+    }
+
+    &__description {
+        font-size: $font-sm;
+        color: $text-muted;
+    }
+
+    &__badge {
+        margin-left: $spacing-sm;
+    }
+}
+
+// Payment Methods
+.payment-methods {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+}
+
+.payment-method {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    padding: $spacing-md;
+    border: 2px solid $border-color;
+    border-radius: $border-radius-md;
+    cursor: pointer;
+    transition: $transition-base;
+
+    &:hover {
+        border-color: $primary-light;
+    }
+
+    &--selected {
+        border-color: $primary;
+        background: $primary-light;
+    }
+
+    &__icon {
+        font-size: $font-2xl;
+        width: 50px;
+        text-align: center;
+        color: $text-muted;
+    }
+
+    &__content {
+        flex: 1;
+    }
+
+    &__title {
+        font-weight: $font-semibold;
+    }
+
+    &__description {
+        font-size: $font-sm;
+        color: $text-muted;
+    }
+
+    &__extra {
+        margin-top: $spacing-md;
+        padding-top: $spacing-md;
+        border-top: 1px solid $border-light;
+        display: none;
+
+        &.show {
+            display: block;
+        }
+    }
+}
+
+// Credit Card Form
+.credit-card-form {
+    &__row {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: $spacing-md;
+
+        @include respond-to(mobile) {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    &__icons {
+        display: flex;
+        gap: $spacing-sm;
+        margin-bottom: $spacing-md;
+
+        i {
+            font-size: $font-2xl;
+            color: $text-muted;
+        }
+    }
+}
+
+// Order Summary (Checkout)
+.checkout-summary {
+    @include card;
+    position: sticky;
+    top: calc(80px + $spacing-md);
+
+    &__header {
+        padding: $spacing-lg;
+        border-bottom: 1px solid $border-light;
+
+        h3 {
+            font-size: $font-xl;
+            font-weight: $font-semibold;
+            margin: 0;
+        }
+    }
+
+    &__items {
+        padding: $spacing-lg;
+        max-height: 300px;
+        overflow-y: auto;
+        @include custom-scrollbar;
+    }
+
+    &__item {
+        display: flex;
+        gap: $spacing-md;
+        margin-bottom: $spacing-md;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    &__item-image {
+        width: 60px;
+        height: 60px;
+        flex-shrink: 0;
+        border-radius: $border-radius-md;
+        overflow: hidden;
+        position: relative;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    &__item-qty {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        width: 22px;
+        height: 22px;
+        border-radius: $border-radius-full;
+        background: $primary;
+        color: $white;
+        font-size: $font-xs;
+        font-weight: $font-bold;
+        @include flex-center;
+    }
+
+    &__item-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    &__item-title {
+        font-weight: $font-medium;
+        @include truncate(1);
+        margin-bottom: $spacing-xs;
+    }
+
+    &__item-meta {
+        font-size: $font-sm;
+        color: $text-muted;
+    }
+
+    &__item-price {
+        font-weight: $font-semibold;
+        white-space: nowrap;
+    }
+
+    &__totals {
+        padding: $spacing-lg;
+        border-top: 1px solid $border-light;
+        background: $bg-light;
+    }
+
+    &__row {
+        display: flex;
+        justify-content: space-between;
+        padding: $spacing-xs 0;
+
+        &--total {
+            border-top: 2px solid $border-color;
+            margin-top: $spacing-sm;
+            padding-top: $spacing-md;
+            font-size: $font-lg;
+            font-weight: $font-bold;
+
+            span:last-child {
+                color: $primary;
+            }
+        }
+    }
+
+    &__edit-link {
+        text-align: center;
+        padding: $spacing-sm;
+        border-top: 1px solid $border-light;
+
+        a {
+            color: $primary;
+            font-size: $font-sm;
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+}
+
+// Order Confirmation
+.order-confirmation {
+    text-align: center;
+    padding: $spacing-3xl $spacing-xl;
+
+    &__icon {
+        width: 100px;
+        height: 100px;
+        border-radius: $border-radius-full;
+        background: rgba($success, 0.1);
+        color: $success;
+        font-size: 3rem;
+        @include flex-center;
+        margin: 0 auto $spacing-xl;
+    }
+
+    &__title {
+        font-size: $font-2xl;
+        font-weight: $font-bold;
+        margin-bottom: $spacing-sm;
+    }
+
+    &__message {
+        color: $text-muted;
+        margin-bottom: $spacing-md;
+    }
+
+    &__order-number {
+        font-size: $font-lg;
+        font-weight: $font-semibold;
+        color: $primary;
+        margin-bottom: $spacing-xl;
+    }
+
+    &__details {
+        @include card;
+        text-align: left;
+        padding: $spacing-xl;
+        margin-bottom: $spacing-xl;
+    }
+
+    &__actions {
+        display: flex;
+        justify-content: center;
+        gap: $spacing-md;
+        flex-wrap: wrap;
+    }
+}

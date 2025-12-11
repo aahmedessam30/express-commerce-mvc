@@ -1,0 +1,230 @@
+// ==============================================
+// COMPONENTS - Pagination
+// ==============================================
+
+@use '../abstracts' as *;
+
+// Base Pagination
+.pagination {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+    list-style: none;
+
+    &__item {
+        &--disabled {
+            pointer-events: none;
+            opacity: 0.5;
+        }
+    }
+
+    &__link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 40px;
+        height: 40px;
+        padding: 0 $spacing-sm;
+        background: $white;
+        border: 1px solid $border-color;
+        border-radius: $border-radius-md;
+        color: $text-primary;
+        text-decoration: none;
+        font-weight: $font-medium;
+        transition: $transition-base;
+
+        &:hover {
+            background: $primary;
+            border-color: $primary;
+            color: $white;
+        }
+
+        &--active {
+            background: $primary;
+            border-color: $primary;
+            color: $white;
+            pointer-events: none;
+        }
+
+        &--dots {
+            border: none;
+            background: transparent;
+            cursor: default;
+            color: $text-muted;
+
+            &:hover {
+                background: transparent;
+                color: $text-muted;
+            }
+        }
+    }
+
+    // Sizes
+    &--sm {
+        .pagination__link {
+            min-width: 32px;
+            height: 32px;
+            font-size: $font-sm;
+        }
+    }
+
+    &--lg {
+        .pagination__link {
+            min-width: 48px;
+            height: 48px;
+            font-size: $font-lg;
+        }
+    }
+
+    // Rounded variant
+    &--rounded {
+        .pagination__link {
+            border-radius: $border-radius-full;
+        }
+    }
+
+    // Outlined variant
+    &--outline {
+        .pagination__link {
+            background: transparent;
+
+            &:hover,
+            &--active {
+                background: $primary;
+                color: $white;
+            }
+        }
+    }
+
+    // Ghost variant
+    &--ghost {
+        .pagination__link {
+            border: none;
+            background: transparent;
+
+            &:hover {
+                background: $bg-light;
+                color: $primary;
+            }
+
+            &--active {
+                background: $primary-light;
+                color: $primary;
+            }
+        }
+    }
+
+    // Center aligned
+    &--center {
+        justify-content: center;
+    }
+
+    // Right aligned
+    &--right {
+        justify-content: flex-end;
+    }
+}
+
+// Pagination with info
+.pagination-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: $spacing-md;
+
+    &__info {
+        color: $text-muted;
+        font-size: $font-sm;
+    }
+}
+
+// Simple pagination (prev/next only)
+.pagination-simple {
+    display: flex;
+    align-items: center;
+    gap: $spacing-lg;
+
+    &__btn {
+        display: flex;
+        align-items: center;
+        gap: $spacing-sm;
+        padding: $spacing-sm $spacing-lg;
+        background: $white;
+        border: 1px solid $border-color;
+        border-radius: $border-radius-md;
+        color: $text-primary;
+        text-decoration: none;
+        font-weight: $font-medium;
+        transition: $transition-base;
+
+        &:hover {
+            background: $primary;
+            border-color: $primary;
+            color: $white;
+        }
+
+        &--disabled {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        i {
+            transition: $transition-base;
+        }
+
+        &:hover i {
+            &.fa-arrow-left { transform: translateX(-3px); }
+            &.fa-arrow-right { transform: translateX(3px); }
+        }
+    }
+
+    &__info {
+        color: $text-muted;
+        font-size: $font-sm;
+    }
+}
+
+// Load More Button
+.load-more {
+    display: flex;
+    justify-content: center;
+    margin-top: $spacing-xl;
+
+    &__btn {
+        min-width: 200px;
+
+        &--loading {
+            position: relative;
+            color: transparent !important;
+
+            &::after {
+                content: '';
+                position: absolute;
+                width: 20px;
+                height: 20px;
+                border: 2px solid $white;
+                border-right-color: transparent;
+                border-radius: $border-radius-full;
+                animation: spin 0.75s linear infinite;
+            }
+        }
+    }
+}
+
+// Infinite scroll trigger
+.infinite-scroll-trigger {
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &__loader {
+        width: 30px;
+        height: 30px;
+        border: 3px solid $border-light;
+        border-top-color: $primary;
+        border-radius: $border-radius-full;
+        animation: spin 0.75s linear infinite;
+    }
+}

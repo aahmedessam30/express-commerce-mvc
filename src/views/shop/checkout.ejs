@@ -1,0 +1,138 @@
+<%- include('../includes/head.ejs') %>
+    </head>
+
+    <body class="page-wrapper">
+        <%- include('../includes/nav.ejs') %>
+
+            <main class="main-content">
+                <div class="container">
+                    <div class="checkout-page">
+                        <h1 class="admin-page-header__title">Checkout</h1>
+
+                        <div class="checkout-page__container">
+                            <!-- Checkout Form -->
+                            <div class="checkout-form">
+                                <form action="/checkout" method="POST">
+                                    <div class="checkout-form__section">
+                                        <h3 class="checkout-form__title">
+                                            <i class="fas fa-truck"></i> Shipping Information
+                                        </h3>
+
+                                        <div class="form-group">
+                                            <label class="form-label form-label--required" for="name">Full Name</label>
+                                            <input type="text" id="name" name="name" class="form-control"
+                                                placeholder="John Doe" required>
+                                        </div>
+
+                                        <div class="checkout-form__row">
+                                            <div class="form-group">
+                                                <label class="form-label form-label--required" for="email">Email
+                                                    Address</label>
+                                                <input type="email" id="email" name="email" class="form-control"
+                                                    placeholder="john@example.com" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="form-label" for="phone">Phone Number</label>
+                                                <input type="tel" id="phone" name="phone" class="form-control"
+                                                    placeholder="+1 234 567 8900">
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="form-label form-label--required" for="address">Shipping
+                                                Address</label>
+                                            <textarea id="address" name="address" class="form-textarea" rows="3"
+                                                placeholder="123 Main St, City, Country" required></textarea>
+                                        </div>
+                                    </div>
+
+                                    <div class="checkout-form__section">
+                                        <h3 class="checkout-form__title">
+                                            <i class="fas fa-credit-card"></i> Payment Method
+                                        </h3>
+
+                                        <div class="payment-methods">
+                                            <label class="payment-method">
+                                                <input type="radio" name="payment" value="card" checked>
+                                                <span class="payment-method__content">
+                                                    <i class="fas fa-credit-card"></i>
+                                                    <span>Credit/Debit Card</span>
+                                                </span>
+                                            </label>
+                                            <label class="payment-method">
+                                                <input type="radio" name="payment" value="paypal">
+                                                <span class="payment-method__content">
+                                                    <i class="fab fa-paypal"></i>
+                                                    <span>PayPal</span>
+                                                </span>
+                                            </label>
+                                            <label class="payment-method">
+                                                <input type="radio" name="payment" value="cod">
+                                                <span class="payment-method__content">
+                                                    <i class="fas fa-money-bill-wave"></i>
+                                                    <span>Cash on Delivery</span>
+                                                </span>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="checkout-form__actions">
+                                        <a href="/cart" class="btn btn--outline-secondary">
+                                            <i class="fas fa-arrow-left"></i> Back to Cart
+                                        </a>
+                                        <button type="submit" class="btn btn--primary">
+                                            <i class="fas fa-lock"></i> Place Order - $<%= cart.totalPrice.toFixed(2) %>
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <!-- Order Summary -->
+                            <div class="order-summary">
+                                <div class="card">
+                                    <div class="card__header">
+                                        <h3 class="card__title">Order Summary</h3>
+                                    </div>
+                                    <div class="card__body">
+                                        <div class="order-summary__items">
+                                            <% cart.items.forEach(item=> { %>
+                                                <div class="order-summary__item">
+                                                    <img src="<%= item.imageUrl %>" alt="<%= item.title %>"
+                                                        class="order-summary__image">
+                                                    <div class="order-summary__details">
+                                                        <h4>
+                                                            <%= item.title %>
+                                                        </h4>
+                                                        <p>Qty: <%= item.quantity %>
+                                                        </p>
+                                                    </div>
+                                                    <div class="order-summary__price">
+                                                        $<%= (item.price * item.quantity).toFixed(2) %>
+                                                    </div>
+                                                </div>
+                                                <% }) %>
+                                        </div>
+                                        <hr>
+                                        <div class="order-summary__totals">
+                                            <div class="order-summary__row">
+                                                <span>Subtotal</span>
+                                                <span>$<%= cart.totalPrice.toFixed(2) %></span>
+                                            </div>
+                                            <div class="order-summary__row">
+                                                <span>Shipping</span>
+                                                <span class="text-success">Free</span>
+                                            </div>
+                                            <div class="order-summary__row order-summary__row--total">
+                                                <strong>Total</strong>
+                                                <strong>$<%= cart.totalPrice.toFixed(2) %></strong>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <%- include('../includes/end.ejs') %>

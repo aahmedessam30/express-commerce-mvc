@@ -1,0 +1,81 @@
+<%- include('../includes/head.ejs') %>
+    </head>
+
+    <body class="page-wrapper">
+        <%- include('../includes/nav.ejs') %>
+
+            <main class="main-content">
+                <div class="container">
+                    <div class="orders-page">
+                        <div class="admin-page-header">
+                            <div>
+                                <h1 class="admin-page-header__title">
+                                    <i class="fas fa-receipt"></i> My Orders
+                                </h1>
+                            </div>
+                        </div>
+
+                        <% if (orders && orders.length> 0) { %>
+                            <div class="orders-list">
+                                <% orders.forEach(order=> { %>
+                                    <div class="order-card card">
+                                        <div class="card__body">
+                                            <div class="order-card__header">
+                                                <div class="order-card__info">
+                                                    <span class="order-card__id">Order #<%= order.id %></span>
+                                                    <span class="order-card__date">
+                                                        <%= new Date(order.createdAt).toLocaleDateString() %>
+                                                    </span>
+                                                </div>
+                                                <span
+                                                    class="badge badge--<%= order.status === 'delivered' ? 'success' : order.status === 'cancelled' ? 'danger' : order.status === 'shipped' ? 'info' : 'warning' %>">
+                                                    <%= order.status.charAt(0).toUpperCase() + order.status.slice(1) %>
+                                                </span>
+                                            </div>
+
+                                            <div class="order-card__items">
+                                                <% order.items.slice(0, 3).forEach(item=> { %>
+                                                    <div class="order-card__item">
+                                                        <img src="<%= item.imageUrl %>" alt="<%= item.title %>"
+                                                            class="order-card__thumb">
+                                                        <span class="order-card__item-name">
+                                                            <%= item.title %>
+                                                        </span>
+                                                        <span class="order-card__item-qty">x<%= item.quantity %></span>
+                                                    </div>
+                                                    <% }) %>
+                                                        <% if (order.items.length> 3) { %>
+                                                            <div class="order-card__more">
+                                                                +<%= order.items.length - 3 %> more item(s)
+                                                            </div>
+                                                            <% } %>
+                                            </div>
+
+                                            <div class="order-card__footer">
+                                                <span class="order-card__total">
+                                                    Total: <strong>$<%= parseFloat(order.totalPrice).toFixed(2) %>
+                                                            </strong>
+                                                </span>
+                                                <a href="/orders/<%= order.id %>" class="btn btn--primary btn--sm">
+                                                    View Details <i class="fas fa-arrow-right"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <% }) %>
+                            </div>
+                            <% } else { %>
+                                <div class="empty-state">
+                                    <i class="fas fa-box-open empty-state__icon"></i>
+                                    <h3 class="empty-state__title">No Orders Yet</h3>
+                                    <p class="empty-state__text">You haven't placed any orders yet.</p>
+                                    <a href="/products" class="btn btn--primary btn--lg">
+                                        <i class="fas fa-shopping-bag"></i> Start Shopping
+                                    </a>
+                                </div>
+                                <% } %>
+                    </div>
+                </div>
+            </main>
+
+            <%- include('../includes/end.ejs') %>

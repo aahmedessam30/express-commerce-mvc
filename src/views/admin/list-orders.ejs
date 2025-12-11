@@ -1,0 +1,106 @@
+<%- include('../includes/admin/head.ejs') %>
+    </head>
+
+    <body class="page-wrapper">
+        <%- include('../includes/admin/nav.ejs') %>
+
+            <main class="main-content">
+                <div class="container">
+                    <div class="admin-page-header">
+                        <div>
+                            <h1 class="admin-page-header__title">Orders</h1>
+                            <p class="admin-page-header__subtitle">Manage customer orders</p>
+                        </div>
+                        <div class="admin-page-header__actions">
+                            <form action="/admin/orders" method="GET" class="form-group" style="margin: 0;">
+                                <select name="status" class="form-select" onchange="this.form.submit()">
+                                    <option value="">All Orders</option>
+                                    <option value="pending" <%=status==='pending' ? 'selected' : '' %>>Pending</option>
+                                    <option value="processing" <%=status==='processing' ? 'selected' : '' %>>Processing
+                                    </option>
+                                    <option value="shipped" <%=status==='shipped' ? 'selected' : '' %>>Shipped</option>
+                                    <option value="delivered" <%=status==='delivered' ? 'selected' : '' %>>Delivered
+                                    </option>
+                                    <option value="cancelled" <%=status==='cancelled' ? 'selected' : '' %>>Cancelled
+                                    </option>
+                                </select>
+                            </form>
+                        </div>
+                    </div>
+
+                    <% if (orders && orders.length> 0) { %>
+                        <div class="card">
+                            <div class="table-responsive">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Order ID</th>
+                                            <th>Customer</th>
+                                            <th>Items</th>
+                                            <th>Total</th>
+                                            <th>Status</th>
+                                            <th>Date</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <% orders.forEach(order=> { %>
+                                            <tr>
+                                                <td><strong>#<%= order.id %></strong></td>
+                                                <td>
+                                                    <div><strong>
+                                                            <%= order.shippingInfo.name %>
+                                                        </strong></div>
+                                                    <small class="text-muted">
+                                                        <%= order.shippingInfo.email %>
+                                                    </small>
+                                                </td>
+                                                <td>
+                                                    <%= order.items.length %> item(s)
+                                                </td>
+                                                <td><strong>$<%= parseFloat(order.totalPrice).toFixed(2) %></strong>
+                                                </td>
+                                                <td>
+                                                    <span
+                                                        class="badge badge--<%= order.status === 'delivered' ? 'success' : order.status === 'cancelled' ? 'danger' : order.status === 'shipped' ? 'info' : 'warning' %>">
+                                                        <%= order.status.charAt(0).toUpperCase() + order.status.slice(1)
+                                                            %>
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                    <%= new Date(order.createdAt).toLocaleDateString() %>
+                                                </td>
+                                                <td>
+                                                    <a href="/admin/orders/<%= order.id %>"
+                                                        class="btn btn--sm btn--primary" title="View Details">
+                                                        <i class="fas fa-eye"></i>
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                            <% }) %>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <% } else { %>
+                            <div class="empty-state card">
+                                <div class="card__body" style="text-align: center; padding: 3rem;">
+                                    <i class="fas fa-box-open empty-state__icon"></i>
+                                    <h3 class="empty-state__title">No Orders Found</h3>
+                                    <p class="empty-state__text">
+                                        <% if (status) { %>
+                                            No orders with status "<%= status %>" found.
+                                                <% } else { %>
+                                                    No orders have been placed yet.
+                                                    <% } %>
+                                    </p>
+                                    <% if (status) { %>
+                                        <a href="/admin/orders" class="btn btn--primary">View All Orders</a>
+                                        <% } %>
+                                </div>
+                            </div>
+                            <% } %>
+                </div>
+            </main>
+
+            <%- include('../includes/admin/end.ejs') %>

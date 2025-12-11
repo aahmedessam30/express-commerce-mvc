@@ -1,0 +1,325 @@
+// ==============================================
+// COMPONENTS - Badges & Tags
+// ==============================================
+
+@use 'sass:color';
+@use '../abstracts' as *;
+
+// Base Badge
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: $spacing-xs $spacing-sm;
+    font-size: $font-xs;
+    font-weight: $font-semibold;
+    border-radius: $border-radius-sm;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    line-height: 1;
+
+    // Sizes
+    &--sm {
+        padding: 2px $spacing-xs;
+        font-size: 10px;
+    }
+
+    &--lg {
+        padding: $spacing-sm $spacing-md;
+        font-size: $font-sm;
+    }
+
+    // Colors
+    &--primary {
+        background: $primary;
+        color: $white !important;
+    }
+
+    &--secondary {
+        background: $secondary;
+        color: $white !important;
+    }
+
+    &--success {
+        background: $success;
+        color: $white !important;
+    }
+
+    &--danger {
+        background: $danger;
+        color: $white !important;
+    }
+
+    &--warning {
+        background: $warning;
+        color: $white !important;
+    }
+
+    &--info {
+        background: $info;
+        color: $white !important;
+    }
+
+    &--light {
+        background: $bg-light;
+        color: $text-primary;
+    }
+
+    &--dark {
+        background: $secondary;
+        color: $white;
+    }
+
+    // Soft (light background) variants
+    &--soft-primary {
+        background: $primary-light;
+        color: $primary;
+    }
+
+    &--soft-success {
+        background: rgba($success, 0.1);
+        color: $success;
+    }
+
+    &--soft-danger {
+        background: rgba($danger, 0.1);
+        color: $danger;
+    }
+
+    &--soft-warning {
+        background: rgba($warning, 0.15);
+        color: color.adjust($warning, $lightness: -20%);
+    }
+
+    &--soft-info {
+        background: rgba($info, 0.1);
+        color: $info;
+    }
+
+    // Outline variants
+    &--outline-primary {
+        background: transparent;
+        color: $primary;
+        border: 1px solid $primary;
+    }
+
+    &--outline-success {
+        background: transparent;
+        color: $success;
+        border: 1px solid $success;
+    }
+
+    &--outline-danger {
+        background: transparent;
+        color: $danger;
+        border: 1px solid $danger;
+    }
+
+    // Pill shape
+    &--pill {
+        border-radius: $border-radius-full;
+        padding: $spacing-xs $spacing-md;
+    }
+
+    // Dot indicator
+    &--dot {
+        width: 10px;
+        height: 10px;
+        padding: 0;
+        border-radius: $border-radius-full;
+    }
+
+    // With icon
+    i {
+        margin-right: 4px;
+        font-size: inherit;
+    }
+}
+
+// Status Badge (for orders, etc.)
+.status-badge {
+    @extend .badge;
+    @extend .badge--pill;
+
+    &--pending {
+        background: rgba($warning, 0.15);
+        color: color.adjust($warning, $lightness: -25%) !important;
+    }
+
+    &--processing {
+        background: rgba($info, 0.15);
+        color: $info !important;
+    }
+
+    &--shipped {
+        background: rgba($primary, 0.15);
+        color: $primary !important;
+    }
+
+    &--delivered {
+        background: rgba($success, 0.15);
+        color: $success !important;
+    }
+
+    &--cancelled {
+        background: rgba($danger, 0.15);
+        color: $danger !important;
+    }
+
+    &--refunded {
+        background: rgba($secondary, 0.15);
+        color: $secondary !important;
+    }
+}
+
+// Tag (removable)
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-xs;
+    padding: $spacing-xs $spacing-sm;
+    background: $bg-light;
+    border: 1px solid $border-light;
+    border-radius: $border-radius-sm;
+    font-size: $font-sm;
+    color: $text-primary;
+
+    &__remove {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 16px;
+        height: 16px;
+        border-radius: $border-radius-full;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        color: $text-muted;
+        font-size: $font-xs;
+        transition: $transition-base;
+
+        &:hover {
+            background: $danger;
+            color: $white;
+        }
+    }
+
+    &--primary {
+        background: $primary-light;
+        border-color: $primary-light;
+        color: $primary;
+    }
+}
+
+// Tag Group
+.tag-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-xs;
+}
+
+// Count Badge (notification style)
+.count-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    background: $danger;
+    color: $white;
+    font-size: 11px;
+    font-weight: $font-bold;
+    border-radius: $border-radius-full;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: pulse 2s infinite;
+
+    &--lg {
+        min-width: 24px;
+        height: 24px;
+        font-size: $font-xs;
+    }
+
+    &--primary {
+        background: $primary;
+    }
+
+    &--success {
+        background: $success;
+    }
+}
+
+// Label (like GitHub labels)
+.label {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: $border-radius-full;
+    font-size: 12px;
+    font-weight: $font-medium;
+    
+    // Auto-generate some colors
+    &--blue { background: #0366d6; color: $white; }
+    &--green { background: #28a745; color: $white; }
+    &--purple { background: #6f42c1; color: $white; }
+    &--red { background: #d73a49; color: $white; }
+    &--yellow { background: #ffc107; color: $secondary; }
+    &--orange { background: #f66a0a; color: $white; }
+    &--pink { background: #ea4aaa; color: $white; }
+    &--teal { background: #20c997; color: $white; }
+}
+
+// Chip (like Material UI)
+.chip {
+    display: inline-flex;
+    align-items: center;
+    padding: $spacing-xs $spacing-md;
+    background: $bg-light;
+    border-radius: $border-radius-full;
+    font-size: $font-sm;
+    gap: $spacing-xs;
+
+    &__avatar {
+        width: 24px;
+        height: 24px;
+        border-radius: $border-radius-full;
+        object-fit: cover;
+        margin-left: -$spacing-sm;
+    }
+
+    &__icon {
+        margin-left: -$spacing-xs;
+    }
+
+    &__delete {
+        margin-right: -$spacing-sm;
+        cursor: pointer;
+        opacity: 0.7;
+        transition: $transition-base;
+
+        &:hover {
+            opacity: 1;
+        }
+    }
+
+    &--clickable {
+        cursor: pointer;
+        transition: $transition-base;
+
+        &:hover {
+            background: color.adjust($bg-light, $lightness: -5%);
+        }
+    }
+
+    &--primary {
+        background: $primary-light;
+        color: $primary;
+    }
+
+    &--outlined {
+        background: transparent;
+        border: 1px solid $border-color;
+    }
+}

@@ -1,0 +1,365 @@
+// ==============================================
+// COMPONENTS - Alerts & Messages
+// ==============================================
+
+@use 'sass:color';
+@use '../abstracts' as *;
+
+// Base Alert
+.alert {
+    padding: $spacing-md $spacing-lg;
+    border-radius: $border-radius-md;
+    margin-bottom: $spacing-md;
+    display: flex;
+    align-items: flex-start;
+    gap: $spacing-md;
+    border-left: 4px solid;
+
+    &__icon {
+        font-size: $font-xl;
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    &__content {
+        flex: 1;
+    }
+
+    &__title {
+        font-weight: $font-semibold;
+        margin-bottom: $spacing-xs;
+    }
+
+    &__message {
+        font-size: $font-sm;
+        line-height: $line-height-relaxed;
+    }
+
+    &__close {
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        font-size: $font-lg;
+        opacity: 0.5;
+        transition: $transition-base;
+        padding: 0;
+        line-height: 1;
+
+        &:hover {
+            opacity: 1;
+        }
+    }
+
+    // Variants
+    &--success {
+        background: rgba($success, 0.1);
+        border-color: $success;
+        color: color.adjust($success, $lightness: -10%);
+
+        .alert__icon { color: $success; }
+    }
+
+    &--danger,
+    &--error {
+        background: rgba($danger, 0.1);
+        border-color: $danger;
+        color: color.adjust($danger, $lightness: -10%);
+
+        .alert__icon { color: $danger; }
+    }
+
+    &--warning {
+        background: rgba($warning, 0.15);
+        border-color: $warning;
+        color: color.adjust($warning, $lightness: -30%);
+
+        .alert__icon { color: color.adjust($warning, $lightness: -10%); }
+    }
+
+    &--info {
+        background: rgba($info, 0.1);
+        border-color: $info;
+        color: color.adjust($info, $lightness: -10%);
+
+        .alert__icon { color: $info; }
+    }
+
+    &--primary {
+        background: $primary-light;
+        border-color: $primary;
+        color: $primary-dark;
+
+        .alert__icon { color: $primary; }
+    }
+
+    // Dismissible animation
+    &--dismissing {
+        animation: slideUp 0.3s ease forwards;
+    }
+}
+
+// Toast Notification
+.toast {
+    position: fixed;
+    z-index: $z-toast;
+    padding: $spacing-md $spacing-lg;
+    border-radius: $border-radius-md;
+    box-shadow: $shadow-xl;
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    min-width: 300px;
+    max-width: 450px;
+    animation: slideIn 0.3s ease;
+
+    // Positions
+    &--top-right {
+        top: $spacing-xl;
+        right: $spacing-xl;
+    }
+
+    &--top-left {
+        top: $spacing-xl;
+        left: $spacing-xl;
+    }
+
+    &--bottom-right {
+        bottom: $spacing-xl;
+        right: $spacing-xl;
+    }
+
+    &--bottom-left {
+        bottom: $spacing-xl;
+        left: $spacing-xl;
+    }
+
+    &--top-center {
+        top: $spacing-xl;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    &--bottom-center {
+        bottom: $spacing-xl;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    &__icon {
+        font-size: $font-xl;
+        flex-shrink: 0;
+    }
+
+    &__content {
+        flex: 1;
+    }
+
+    &__title {
+        font-weight: $font-semibold;
+        margin-bottom: 2px;
+    }
+
+    &__message {
+        font-size: $font-sm;
+        opacity: 0.9;
+    }
+
+    &__close {
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        font-size: $font-lg;
+        opacity: 0.7;
+        transition: $transition-base;
+        padding: $spacing-xs;
+
+        &:hover {
+            opacity: 1;
+        }
+    }
+
+    &__progress {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        height: 3px;
+        background: rgba($white, 0.5);
+        border-radius: 0 0 $border-radius-md $border-radius-md;
+        animation: shrink linear forwards;
+    }
+
+    // Variants
+    &--success {
+        background: $success;
+        color: $white;
+    }
+
+    &--error {
+        background: $danger;
+        color: $white;
+    }
+
+    &--warning {
+        background: $warning;
+        color: $secondary;
+    }
+
+    &--info {
+        background: $info;
+        color: $white;
+    }
+
+    // Light variants
+    &--light {
+        background: $white;
+        color: $text-primary;
+        border: 1px solid $border-light;
+
+        &.toast--success .toast__icon { color: $success; }
+        &.toast--error .toast__icon { color: $danger; }
+        &.toast--warning .toast__icon { color: $warning; }
+        &.toast--info .toast__icon { color: $info; }
+    }
+}
+
+// Toast Container
+.toast-container {
+    position: fixed;
+    z-index: $z-toast;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+    pointer-events: none;
+
+    > .toast {
+        pointer-events: auto;
+        position: relative;
+        top: auto;
+        right: auto;
+        bottom: auto;
+        left: auto;
+        transform: none;
+    }
+
+    &--top-right {
+        top: $spacing-xl;
+        right: $spacing-xl;
+    }
+
+    &--top-left {
+        top: $spacing-xl;
+        left: $spacing-xl;
+    }
+
+    &--bottom-right {
+        bottom: $spacing-xl;
+        right: $spacing-xl;
+        flex-direction: column-reverse;
+    }
+
+    &--bottom-left {
+        bottom: $spacing-xl;
+        left: $spacing-xl;
+        flex-direction: column-reverse;
+    }
+}
+
+// Flash Message (session-based)
+.flash-message {
+    padding: $spacing-md $spacing-lg;
+    border-radius: $border-radius-md;
+    margin-bottom: $spacing-lg;
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    animation: fadeIn 0.3s ease;
+
+    i {
+        font-size: $font-xl;
+    }
+
+    &--success {
+        background: rgba($success, 0.1);
+        color: $success;
+        border: 1px solid rgba($success, 0.3);
+    }
+
+    &--error {
+        background: rgba($danger, 0.1);
+        color: $danger;
+        border: 1px solid rgba($danger, 0.3);
+    }
+
+    &--warning {
+        background: rgba($warning, 0.15);
+        color: color.adjust($warning, $lightness: -20%);
+        border: 1px solid rgba($warning, 0.3);
+    }
+
+    &--info {
+        background: rgba($info, 0.1);
+        color: $info;
+        border: 1px solid rgba($info, 0.3);
+    }
+}
+
+// Empty State
+.empty-state {
+    text-align: center;
+    padding: $spacing-3xl $spacing-lg;
+
+    &__icon {
+        font-size: 4rem;
+        color: $text-muted;
+        margin-bottom: $spacing-lg;
+    }
+
+    &__title {
+        font-size: $font-xl;
+        font-weight: $font-semibold;
+        color: $text-primary;
+        margin-bottom: $spacing-sm;
+    }
+
+    &__description {
+        color: $text-muted;
+        max-width: 400px;
+        margin: 0 auto $spacing-lg;
+        line-height: $line-height-relaxed;
+    }
+
+    &__action {
+        margin-top: $spacing-lg;
+    }
+}
+
+// Animations
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-20px);
+        height: 0;
+        padding: 0;
+        margin: 0;
+    }
+}
+
+@keyframes shrink {
+    from { width: 100%; }
+    to { width: 0%; }
+}

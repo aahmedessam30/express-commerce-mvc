@@ -1,0 +1,81 @@
+<%- include('../includes/admin/head.ejs') %>
+    </head>
+
+    <body class="page-wrapper">
+        <%- include('../includes/admin/nav.ejs') %>
+
+            <main class="main-content">
+                <div class="container">
+                    <div class="admin-page-header">
+                        <div>
+                            <h1 class="admin-page-header__title">Products</h1>
+                            <p class="admin-page-header__subtitle">Manage your product catalog</p>
+                        </div>
+                        <div class="admin-page-header__actions">
+                            <a href="/admin/add-product" class="btn btn--primary">
+                                <i class="fas fa-plus"></i> Add Product
+                            </a>
+                            <form action="/admin/clear-products" method="POST" style="display: inline;">
+                                <button type="submit" class="btn btn--outline-danger"
+                                    onclick="return confirm('Are you sure you want to delete all products?')">
+                                    <i class="fas fa-trash"></i> Clear All
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <% if (products && products.length> 0) { %>
+                        <div class="products-grid">
+                            <% products.forEach(product=> { %>
+                                <div class="product-card card--hover">
+                                    <div class="product-card__image">
+                                        <a href="/admin/products/<%= product.id %>">
+                                            <img src="<%= product.imageUrl %>" alt="<%= product.title %>">
+                                        </a>
+                                        <div class="product-card__actions">
+                                            <a href="/admin/products/<%= product.id %>/edit"
+                                                class="btn btn--sm btn--primary" title="Edit">
+                                                <i class="fas fa-pen"></i>
+                                            </a>
+                                            <form action="/admin/products/<%= product.id %>/delete" method="POST"
+                                                style="display: inline;">
+                                                <button type="submit" class="btn btn--sm btn--danger" title="Delete"
+                                                    onclick="return confirm('Delete this product?')">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                    <div class="product-card__body">
+                                        <h3 class="product-card__title">
+                                            <a href="/admin/products/<%= product.id %>">
+                                                <%= product.title %>
+                                            </a>
+                                        </h3>
+                                        <p class="product-card__description">
+                                            <%= product.description %>
+                                        </p>
+                                        <div class="product-card__footer">
+                                            <span class="product-card__price">$<%= product.price %></span>
+                                            <span class="badge badge--info">Stock: <%= product.count %></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <% }) %>
+                        </div>
+                        <% } else { %>
+                            <div class="empty-state card">
+                                <div class="card__body" style="text-align: center; padding: 3rem;">
+                                    <i class="fas fa-box-open empty-state__icon"></i>
+                                    <h3 class="empty-state__title">No Products Yet</h3>
+                                    <p class="empty-state__text">Start by adding your first product.</p>
+                                    <a href="/admin/add-product" class="btn btn--primary btn--lg">
+                                        <i class="fas fa-plus"></i> Add Product
+                                    </a>
+                                </div>
+                            </div>
+                            <% } %>
+                </div>
+            </main>
+
+            <%- include('../includes/admin/end.ejs') %>

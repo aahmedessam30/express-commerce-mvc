@@ -1,0 +1,245 @@
+// ==============================================
+// LAYOUT - Grid System & Containers
+// ==============================================
+
+@use '../abstracts' as *;
+
+// Container
+.container {
+    @include container;
+}
+
+.container-sm {
+    max-width: 768px;
+    margin: 0 auto;
+    padding: 0 $spacing-md;
+}
+
+.container-lg {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 $spacing-md;
+}
+
+.container-fluid {
+    width: 100%;
+    padding: 0 $spacing-md;
+}
+
+// Flexbox Utilities
+.flex {
+    display: flex;
+
+    &--center {
+        @include flex-center;
+    }
+
+    &--between {
+        @include flex-between;
+    }
+
+    &--wrap {
+        flex-wrap: wrap;
+    }
+
+    &--column {
+        flex-direction: column;
+    }
+
+    &--gap-xs { gap: $spacing-xs; }
+    &--gap-sm { gap: $spacing-sm; }
+    &--gap-md { gap: $spacing-md; }
+    &--gap-lg { gap: $spacing-lg; }
+    &--gap-xl { gap: $spacing-xl; }
+}
+
+// Grid System
+.grid {
+    display: grid;
+    gap: $spacing-md;
+
+    &--2 { @include grid-layout(2, $spacing-md); }
+    &--3 { @include grid-layout(3, $spacing-md); }
+    &--4 { @include grid-layout(4, $spacing-md); }
+    &--5 { @include grid-layout(5, $spacing-md); }
+
+    // Auto-fit grids
+    &--auto-sm {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+
+    &--auto-md {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    &--auto-lg {
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    }
+}
+
+// Main Layout
+.main-content {
+    min-height: calc(100vh - 200px);
+    padding: $spacing-xl 0;
+}
+
+.page-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+// Section Spacing
+.section {
+    padding: $spacing-2xl 0;
+
+    &--sm { padding: $spacing-lg 0; }
+    &--lg { padding: $spacing-3xl 0; }
+
+    &--bg-light { background: $bg-light; }
+    &--bg-dark { background: $secondary; color: $white; }
+    &--bg-primary { background: $primary-light; }
+}
+
+// Sidebar Layout
+.layout-sidebar {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: $spacing-xl;
+
+    @include respond-to(tablet) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.sidebar {
+    background: $white;
+    border-radius: $border-radius-lg;
+    padding: $spacing-lg;
+    box-shadow: $shadow-sm;
+    height: fit-content;
+    position: sticky;
+    top: calc(80px + $spacing-md);
+
+    @include respond-to(tablet) {
+        position: static;
+    }
+
+    &__title {
+        font-size: $font-lg;
+        font-weight: $font-semibold;
+        margin-bottom: $spacing-md;
+        padding-bottom: $spacing-sm;
+        border-bottom: 2px solid $primary;
+    }
+
+    &__nav {
+        list-style: none;
+
+        li {
+            margin-bottom: $spacing-xs;
+        }
+
+        a {
+            display: flex;
+            align-items: center;
+            gap: $spacing-sm;
+            padding: $spacing-sm $spacing-md;
+            color: $text-secondary;
+            text-decoration: none;
+            border-radius: $border-radius-md;
+            transition: $transition-base;
+
+            &:hover,
+            &.active {
+                background: $primary-light;
+                color: $primary;
+            }
+
+            i {
+                width: 20px;
+                text-align: center;
+            }
+        }
+    }
+}
+
+// Row / Column System
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 (-$spacing-md);
+
+    > [class*="col-"] {
+        padding: 0 $spacing-md;
+    }
+}
+
+@for $i from 1 through 12 {
+    .col-#{$i} {
+        width: calc(100% / 12 * $i);
+    }
+}
+
+// Responsive columns
+@include respond-to(tablet) {
+    @for $i from 1 through 12 {
+        .col-md-#{$i} {
+            width: calc(100% / 12 * $i);
+        }
+    }
+}
+
+@include respond-to(mobile) {
+    .col-sm-12 {
+        width: 100%;
+    }
+}
+
+// Spacing Utilities
+.mt-auto { margin-top: auto; }
+.mb-auto { margin-bottom: auto; }
+.ml-auto { margin-left: auto; }
+.mr-auto { margin-right: auto; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+
+@each $name, $size in (xs: $spacing-xs, sm: $spacing-sm, md: $spacing-md, lg: $spacing-lg, xl: $spacing-xl) {
+    .m-#{$name} { margin: $size; }
+    .mt-#{$name} { margin-top: $size; }
+    .mb-#{$name} { margin-bottom: $size; }
+    .ml-#{$name} { margin-left: $size; }
+    .mr-#{$name} { margin-right: $size; }
+    .mx-#{$name} { margin-left: $size; margin-right: $size; }
+    .my-#{$name} { margin-top: $size; margin-bottom: $size; }
+
+    .p-#{$name} { padding: $size; }
+    .pt-#{$name} { padding-top: $size; }
+    .pb-#{$name} { padding-bottom: $size; }
+    .pl-#{$name} { padding-left: $size; }
+    .pr-#{$name} { padding-right: $size; }
+    .px-#{$name} { padding-left: $size; padding-right: $size; }
+    .py-#{$name} { padding-top: $size; padding-bottom: $size; }
+}
+
+// Text alignment
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+
+// Display utilities
+.d-none { display: none; }
+.d-block { display: block; }
+.d-inline { display: inline; }
+.d-inline-block { display: inline-block; }
+.d-flex { display: flex; }
+.d-grid { display: grid; }
+
+@include respond-to(tablet) {
+    .d-md-none { display: none; }
+    .d-md-block { display: block; }
+}
+
+@include respond-to(mobile) {
+    .d-sm-none { display: none; }
+    .d-sm-block { display: block; }
+}

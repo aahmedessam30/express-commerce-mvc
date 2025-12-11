@@ -1,0 +1,98 @@
+<%- include('../includes/admin/head.ejs') %>
+    </head>
+
+    <body class="page-wrapper">
+        <%- include('../includes/admin/nav.ejs') %>
+
+            <main class="main-content">
+                <div class="container">
+                    <div class="admin-page-header">
+                        <div>
+                            <h1 class="admin-page-header__title">Admin Dashboard</h1>
+                            <p class="admin-page-header__subtitle">Welcome back! Here's what's happening with your
+                                store.</p>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Stats -->
+                    <div class="dashboard-stats">
+                        <div class="stat-card card">
+                            <div class="card__body">
+                                <div class="stat-card__icon stat-card__icon--primary">
+                                    <i class="fas fa-box"></i>
+                                </div>
+                                <div class="stat-card__info">
+                                    <h3 class="stat-card__value">
+                                        <%= stats.totalProducts %>
+                                    </h3>
+                                    <p class="stat-card__label">Total Products</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="stat-card card">
+                            <div class="card__body">
+                                <div class="stat-card__icon stat-card__icon--success">
+                                    <i class="fas fa-warehouse"></i>
+                                </div>
+                                <div class="stat-card__info">
+                                    <h3 class="stat-card__value">
+                                        <%= stats.totalStock %>
+                                    </h3>
+                                    <p class="stat-card__label">Items in Stock</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="stat-card card">
+                            <div class="card__body">
+                                <div class="stat-card__icon stat-card__icon--warning">
+                                    <i class="fas fa-dollar-sign"></i>
+                                </div>
+                                <div class="stat-card__info">
+                                    <h3 class="stat-card__value">$<%= parseFloat(stats.totalValue || 0).toFixed(2) %>
+                                    </h3>
+                                    <p class="stat-card__label">Inventory Value</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="quick-actions">
+                        <a href="/admin/add-product" class="quick-action card">
+                            <div class="quick-action__icon quick-action__icon--primary">
+                                <i class="fas fa-plus-circle"></i>
+                            </div>
+                            <h4 class="quick-action__title">Add New Product</h4>
+                            <p class="quick-action__description">Add a new product to your store</p>
+                        </a>
+
+                        <a href="/admin/products" class="quick-action card">
+                            <div class="quick-action__icon quick-action__icon--info">
+                                <i class="fas fa-list"></i>
+                            </div>
+                            <h4 class="quick-action__title">View All Products</h4>
+                            <p class="quick-action__description">Manage your product catalog</p>
+                        </a>
+
+                        <a href="/admin/orders" class="quick-action card">
+                            <div class="quick-action__icon quick-action__icon--success">
+                                <i class="fas fa-shopping-bag"></i>
+                            </div>
+                            <h4 class="quick-action__title">View Orders</h4>
+                            <p class="quick-action__description">Manage customer orders</p>
+                        </a>
+
+                        <a href="/" class="quick-action card">
+                            <div class="quick-action__icon quick-action__icon--warning">
+                                <i class="fas fa-store"></i>
+                            </div>
+                            <h4 class="quick-action__title">View Store</h4>
+                            <p class="quick-action__description">See your store front</p>
+                        </a>
+                    </div>
+                </div>
+            </main>
+
+            <%- include('../includes/admin/end.ejs') %>

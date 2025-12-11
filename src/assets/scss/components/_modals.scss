@@ -1,0 +1,340 @@
+// ==============================================
+// COMPONENTS - Modals & Dialogs
+// ==============================================
+
+@use '../abstracts' as *;
+
+// Modal Backdrop
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba($black, 0.5);
+    z-index: $z-modal;
+    opacity: 0;
+    visibility: hidden;
+    transition: $transition-base;
+    backdrop-filter: blur(4px);
+
+    &.show {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+// Modal
+.modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    z-index: calc($z-modal + 1);
+    background: $white;
+    border-radius: $border-radius-xl;
+    box-shadow: $shadow-xl;
+    max-width: 90vw;
+    max-height: 90vh;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transition: $transition-base;
+
+    &.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    // Sizes
+    &--sm { width: 400px; }
+    &--md { width: 560px; }
+    &--lg { width: 800px; }
+    &--xl { width: 1140px; }
+    &--full { 
+        width: 95vw; 
+        height: 90vh;
+    }
+
+    &__header {
+        padding: $spacing-lg $spacing-xl;
+        border-bottom: 1px solid $border-light;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &__title {
+        font-size: $font-xl;
+        font-weight: $font-semibold;
+        color: $text-primary;
+        margin: 0;
+    }
+
+    &__close {
+        background: transparent;
+        border: none;
+        font-size: $font-xl;
+        color: $text-muted;
+        cursor: pointer;
+        padding: $spacing-xs;
+        line-height: 1;
+        transition: $transition-base;
+        border-radius: $border-radius-full;
+
+        &:hover {
+            background: $bg-light;
+            color: $text-primary;
+        }
+    }
+
+    &__body {
+        padding: $spacing-xl;
+        overflow-y: auto;
+        max-height: calc(90vh - 160px);
+        @include custom-scrollbar;
+    }
+
+    &__footer {
+        padding: $spacing-lg $spacing-xl;
+        border-top: 1px solid $border-light;
+        display: flex;
+        justify-content: flex-end;
+        gap: $spacing-sm;
+        background: $bg-light;
+    }
+}
+
+// Confirm Dialog
+.confirm-dialog {
+    text-align: center;
+    padding: $spacing-lg;
+
+    &__icon {
+        font-size: 4rem;
+        margin-bottom: $spacing-lg;
+
+        &--warning { color: $warning; }
+        &--danger { color: $danger; }
+        &--success { color: $success; }
+        &--info { color: $info; }
+    }
+
+    &__title {
+        font-size: $font-xl;
+        font-weight: $font-semibold;
+        color: $text-primary;
+        margin-bottom: $spacing-sm;
+    }
+
+    &__message {
+        color: $text-secondary;
+        margin-bottom: $spacing-xl;
+        line-height: $line-height-relaxed;
+    }
+
+    &__actions {
+        display: flex;
+        justify-content: center;
+        gap: $spacing-md;
+    }
+}
+
+// Image Preview Modal
+.image-modal {
+    background: transparent;
+    box-shadow: none;
+    max-width: 95vw;
+    max-height: 95vh;
+
+    &__image {
+        max-width: 100%;
+        max-height: 90vh;
+        object-fit: contain;
+        border-radius: $border-radius-lg;
+    }
+
+    &__close {
+        position: absolute;
+        top: $spacing-md;
+        right: $spacing-md;
+        width: 40px;
+        height: 40px;
+        border-radius: $border-radius-full;
+        background: rgba($black, 0.5);
+        color: $white;
+        border: none;
+        cursor: pointer;
+        @include flex-center;
+        transition: $transition-base;
+
+        &:hover {
+            background: rgba($black, 0.8);
+        }
+    }
+
+    &__nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 50px;
+        height: 50px;
+        border-radius: $border-radius-full;
+        background: rgba($black, 0.5);
+        color: $white;
+        border: none;
+        cursor: pointer;
+        @include flex-center;
+        transition: $transition-base;
+        font-size: $font-xl;
+
+        &:hover {
+            background: rgba($black, 0.8);
+        }
+
+        &--prev { left: $spacing-md; }
+        &--next { right: $spacing-md; }
+    }
+}
+
+// Drawer / Slide Panel
+.drawer {
+    position: fixed;
+    top: 0;
+    height: 100%;
+    background: $white;
+    z-index: calc($z-modal + 1);
+    box-shadow: $shadow-xl;
+    transition: $transition-base;
+    overflow: hidden;
+
+    // Right side (default)
+    &--right {
+        right: 0;
+        transform: translateX(100%);
+        width: 400px;
+
+        &.show {
+            transform: translateX(0);
+        }
+    }
+
+    // Left side
+    &--left {
+        left: 0;
+        transform: translateX(-100%);
+        width: 300px;
+
+        &.show {
+            transform: translateX(0);
+        }
+    }
+
+    // Wide variant
+    &--wide {
+        width: 600px;
+    }
+
+    // Full width
+    &--full {
+        width: 100%;
+    }
+
+    &__header {
+        padding: $spacing-lg $spacing-xl;
+        border-bottom: 1px solid $border-light;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: $bg-light;
+    }
+
+    &__title {
+        font-size: $font-lg;
+        font-weight: $font-semibold;
+        color: $text-primary;
+        margin: 0;
+    }
+
+    &__close {
+        background: transparent;
+        border: none;
+        font-size: $font-xl;
+        color: $text-muted;
+        cursor: pointer;
+        padding: $spacing-xs;
+        transition: $transition-base;
+
+        &:hover {
+            color: $text-primary;
+        }
+    }
+
+    &__body {
+        padding: $spacing-xl;
+        height: calc(100% - 140px);
+        overflow-y: auto;
+        @include custom-scrollbar;
+    }
+
+    &__footer {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: $spacing-lg $spacing-xl;
+        border-top: 1px solid $border-light;
+        background: $white;
+        display: flex;
+        justify-content: flex-end;
+        gap: $spacing-sm;
+    }
+}
+
+// Quick View Modal (Product)
+.quick-view {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-xl;
+
+    @include respond-to(tablet) {
+        grid-template-columns: 1fr;
+    }
+
+    &__gallery {
+        img {
+            width: 100%;
+            border-radius: $border-radius-lg;
+        }
+    }
+
+    &__info {
+        padding: $spacing-md 0;
+    }
+
+    &__title {
+        font-size: $font-2xl;
+        font-weight: $font-bold;
+        margin-bottom: $spacing-sm;
+    }
+
+    &__price {
+        font-size: $font-xl;
+        color: $primary;
+        font-weight: $font-bold;
+        margin-bottom: $spacing-md;
+    }
+
+    &__description {
+        color: $text-secondary;
+        line-height: $line-height-relaxed;
+        margin-bottom: $spacing-lg;
+    }
+
+    &__actions {
+        display: flex;
+        gap: $spacing-md;
+        flex-wrap: wrap;
+    }
+}

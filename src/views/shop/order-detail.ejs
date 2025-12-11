@@ -1,0 +1,150 @@
+<%- include('../includes/head.ejs') %>
+    </head>
+
+    <body class="page-wrapper">
+        <%- include('../includes/nav.ejs') %>
+
+            <main class="main-content">
+                <div class="container">
+                    <div class="order-detail-page">
+                        <div class="admin-page-header">
+                            <div>
+                                <a href="/orders" class="btn btn--outline-secondary btn--sm">
+                                    <i class="fas fa-arrow-left"></i> Back to My Orders
+                                </a>
+                                <h1 class="admin-page-header__title">Order Details</h1>
+                            </div>
+                            <span
+                                class="badge badge--<%= order.status === 'delivered' ? 'success' : order.status === 'cancelled' ? 'danger' : order.status === 'shipped' ? 'info' : 'warning' %> badge--lg">
+                                <%= order.status.charAt(0).toUpperCase() + order.status.slice(1) %>
+                            </span>
+                        </div>
+
+                        <!-- Order Progress -->
+                        <div class="card" style="margin-bottom: 2rem;">
+                            <div class="card__body">
+                                <div class="order-progress">
+                                    <div
+                                        class="order-progress__step <%= ['pending', 'processing', 'shipped', 'delivered'].includes(order.status) ? 'order-progress__step--active' : '' %> <%= order.status === 'cancelled' ? 'order-progress__step--cancelled' : '' %>">
+                                        <div class="order-progress__icon"><i class="fas fa-clipboard-check"></i></div>
+                                        <span>Order Placed</span>
+                                    </div>
+                                    <div
+                                        class="order-progress__line <%= ['processing', 'shipped', 'delivered'].includes(order.status) ? 'order-progress__line--active' : '' %>">
+                                    </div>
+                                    <div
+                                        class="order-progress__step <%= ['processing', 'shipped', 'delivered'].includes(order.status) ? 'order-progress__step--active' : '' %>">
+                                        <div class="order-progress__icon"><i class="fas fa-cog"></i></div>
+                                        <span>Processing</span>
+                                    </div>
+                                    <div
+                                        class="order-progress__line <%= ['shipped', 'delivered'].includes(order.status) ? 'order-progress__line--active' : '' %>">
+                                    </div>
+                                    <div
+                                        class="order-progress__step <%= ['shipped', 'delivered'].includes(order.status) ? 'order-progress__step--active' : '' %>">
+                                        <div class="order-progress__icon"><i class="fas fa-truck"></i></div>
+                                        <span>Shipped</span>
+                                    </div>
+                                    <div
+                                        class="order-progress__line <%= order.status === 'delivered' ? 'order-progress__line--active' : '' %>">
+                                    </div>
+                                    <div
+                                        class="order-progress__step <%= order.status === 'delivered' ? 'order-progress__step--active' : '' %>">
+                                        <div class="order-progress__icon"><i class="fas fa-check-circle"></i></div>
+                                        <span>Delivered</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid--2">
+                            <!-- Order Items -->
+                            <div class="card">
+                                <div class="card__header">
+                                    <h3 class="card__title"><i class="fas fa-shopping-bag"></i> Order Items</h3>
+                                </div>
+                                <div class="card__body">
+                                    <% order.items.forEach(item=> { %>
+                                        <div class="order-item">
+                                            <img src="<%= item.imageUrl %>" alt="<%= item.title %>"
+                                                class="order-item__image">
+                                            <div class="order-item__info">
+                                                <h4>
+                                                    <%= item.title %>
+                                                </h4>
+                                                <p>$<%= parseFloat(item.price).toFixed(2) %> x <%= item.quantity %>
+                                                </p>
+                                            </div>
+                                            <div class="order-item__subtotal">
+                                                $<%= (parseFloat(item.price) * item.quantity).toFixed(2) %>
+                                            </div>
+                                        </div>
+                                        <% }) %>
+                                            <hr>
+                                            <div class="order-total">
+                                                <span>Total</span>
+                                                <strong>$<%= parseFloat(order.totalPrice).toFixed(2) %></strong>
+                                            </div>
+                                </div>
+                            </div>
+
+                            <!-- Order Info -->
+                            <div>
+                                <div class="card" style="margin-bottom: 1rem;">
+                                    <div class="card__header">
+                                        <h3 class="card__title"><i class="fas fa-info-circle"></i> Order Information
+                                        </h3>
+                                    </div>
+                                    <div class="card__body">
+                                        <div class="info-list">
+                                            <div class="info-list__item">
+                                                <span class="info-list__label">Order ID</span>
+                                                <span class="info-list__value">#<%= order.id %></span>
+                                            </div>
+                                            <div class="info-list__item">
+                                                <span class="info-list__label">Date</span>
+                                                <span class="info-list__value">
+                                                    <%= new Date(order.createdAt).toLocaleString() %>
+                                                </span>
+                                            </div>
+                                            <div class="info-list__item">
+                                                <span class="info-list__label">Payment</span>
+                                                <span class="info-list__value">
+                                                    <%= order.paymentMethod==='cod' ? 'Cash on Delivery' :
+                                                        order.paymentMethod %>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card">
+                                    <div class="card__header">
+                                        <h3 class="card__title"><i class="fas fa-map-marker-alt"></i> Shipping Address
+                                        </h3>
+                                    </div>
+                                    <div class="card__body">
+                                        <p><strong>
+                                                <%= order.shippingInfo.name %>
+                                            </strong></p>
+                                        <p>
+                                            <%= order.shippingInfo.email %>
+                                        </p>
+                                        <p>
+                                            <%= order.shippingInfo.address %>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="order-actions" style="margin-top: 2rem; text-align: center;">
+                            <a href="/products" class="btn btn--primary btn--lg">
+                                <i class="fas fa-shopping-cart"></i> Continue Shopping
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <%- include('../includes/end.ejs') %>

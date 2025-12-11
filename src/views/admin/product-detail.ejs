@@ -1,0 +1,102 @@
+<%- include('../includes/admin/head.ejs') %>
+    </head>
+
+    <body class="page-wrapper">
+        <%- include('../includes/admin/nav.ejs') %>
+
+            <main class="main-content">
+                <div class="container">
+                    <div class="admin-page-header">
+                        <div>
+                            <a href="/admin/products" class="btn btn--outline-secondary btn--sm mb-sm">
+                                <i class="fas fa-arrow-left"></i> Back to Products
+                            </a>
+                            <h1 class="admin-page-header__title">
+                                <%= product.title %>
+                            </h1>
+                        </div>
+                        <div class="admin-page-header__actions">
+                            <a href="/admin/products/<%= product.id %>/edit" class="btn btn--primary">
+                                <i class="fas fa-edit"></i> Edit Product
+                            </a>
+                            <form action="/admin/products/<%= product.id %>/delete" method="POST"
+                                style="display: inline;">
+                                <button type="submit" class="btn btn--outline-danger"
+                                    onclick="return confirm('Are you sure you want to delete this product?')">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="product-detail">
+                        <div class="product-detail__container">
+                            <!-- Product Gallery -->
+                            <div class="product-gallery">
+                                <div class="product-gallery__main">
+                                    <img src="<%= product.imageUrl %>" alt="<%= product.title %>">
+                                </div>
+                            </div>
+
+                            <!-- Product Info -->
+                            <div class="product-info">
+                                <span class="product-info__category">Product #<%= product.id %></span>
+
+                                <h2 class="product-info__title">
+                                    <%= product.title %>
+                                </h2>
+
+                                <div class="product-info__price">
+                                    <span class="product-info__price-current">$<%= parseFloat(product.price).toFixed(2)
+                                            %></span>
+                                </div>
+
+                                <p class="product-info__description">
+                                    <%= product.description %>
+                                </p>
+
+                                <div
+                                    class="product-info__stock product-info__stock--<%= product.count > 5 ? 'in-stock' : product.count > 0 ? 'low-stock' : 'out-of-stock' %>">
+                                    <i class="fas fa-<%= product.count > 0 ? 'check-circle' : 'times-circle' %>"></i>
+                                    <span>
+                                        <%= product.count> 0 ? product.count + ' in stock' : 'Out of stock' %>
+                                    </span>
+                                </div>
+
+                                <div class="card mt-lg">
+                                    <div class="card__header">
+                                        <h4 class="card__title">Product Details</h4>
+                                    </div>
+                                    <div class="card__body">
+                                        <div class="info-list">
+                                            <div class="info-list__item">
+                                                <span class="info-list__label">Product ID</span>
+                                                <span class="info-list__value">#<%= product.id %></span>
+                                            </div>
+                                            <div class="info-list__item">
+                                                <span class="info-list__label">Price</span>
+                                                <span class="info-list__value">$<%= parseFloat(product.price).toFixed(2)
+                                                        %></span>
+                                            </div>
+                                            <div class="info-list__item">
+                                                <span class="info-list__label">Stock Quantity</span>
+                                                <span class="info-list__value">
+                                                    <%= product.count %>
+                                                </span>
+                                            </div>
+                                            <div class="info-list__item">
+                                                <span class="info-list__label">Image URL</span>
+                                                <span class="info-list__value" style="word-break: break-all;">
+                                                    <%= product.imageUrl %>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <%- include('../includes/end.ejs') %>

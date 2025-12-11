@@ -1,0 +1,73 @@
+<header class="main-header">
+    <div class="main-header__container">
+        <div class="main-header__logo">
+            <a href="/">
+                <i class="fas fa-store"></i>
+                <span>Shop</span>
+            </a>
+        </div>
+        <button class="main-nav__toggle" aria-label="Toggle navigation" id="navToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+        <nav class="main-nav" id="mainNav">
+            <button class="main-nav__close" aria-label="Close navigation" id="navClose">
+                <i class="fas fa-times"></i>
+            </button>
+            <ul class="main-nav__list">
+                <li class="main-nav__item">
+                    <a href="/" class="main-nav__link <%= path === '/' ? 'main-nav__link--active' : '' %>">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                </li>
+                <li class="main-nav__item">
+                    <a href="/products"
+                        class="main-nav__link <%= path === '/products' ? 'main-nav__link--active' : '' %>">
+                        <i class="fas fa-box"></i> Products
+                    </a>
+                </li>
+                <li class="main-nav__item">
+                    <a href="/cart" class="main-nav__link <%= path === '/cart' ? 'main-nav__link--active' : '' %>">
+                        <i class="fas fa-shopping-cart"></i> Cart
+                    </a>
+                </li>
+                <li class="main-nav__item">
+                    <a href="/orders" class="main-nav__link <%= path === '/orders' ? 'main-nav__link--active' : '' %>">
+                        <i class="fas fa-receipt"></i> Orders
+                    </a>
+                </li>
+                <li class="main-nav__item">
+                    <a href="/admin"
+                        class="main-nav__link <%= path.startsWith('/admin') ? 'main-nav__link--active' : '' %>">
+                        <i class="fas fa-cog"></i> Admin
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="nav-overlay" id="navOverlay"></div>
+    </div>
+</header>
+
+<script>
+    (function () {
+        const navToggle = document.getElementById('navToggle');
+        const navClose = document.getElementById('navClose');
+        const mainNav = document.getElementById('mainNav');
+        const navOverlay = document.getElementById('navOverlay');
+
+        function openNav() {
+            mainNav.classList.add('main-nav--open');
+            navOverlay.classList.add('nav-overlay--visible');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeNav() {
+            mainNav.classList.remove('main-nav--open');
+            navOverlay.classList.remove('nav-overlay--visible');
+            document.body.style.overflow = '';
+        }
+
+        navToggle.addEventListener('click', openNav);
+        navClose.addEventListener('click', closeNav);
+        navOverlay.addEventListener('click', closeNav);
+    })();
+</script>

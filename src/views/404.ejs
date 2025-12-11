@@ -1,0 +1,25 @@
+<%- include('includes/head.ejs') %>
+    </head>
+
+    <body class="page-wrapper">
+        <%- include('includes/nav.ejs') %>
+
+            <main class="error-page error-404">
+                <div class="error-page__container">
+                    <div class="error-page__code">404</div>
+                    <h1 class="error-page__title">Page Not Found</h1>
+                    <p class="error-page__description">
+                        Oops! The page you are looking for doesn't exist or has been moved.
+                    </p>
+                    <div class="error-page__actions">
+                        <a href="/" class="btn btn--primary btn--lg">
+                            <i class="fas fa-home"></i> Back to Home
+                        </a>
+                        <a href="/products" class="btn btn--outline-primary btn--lg">
+                            <i class="fas fa-shopping-bag"></i> Browse Products
+                        </a>
+                    </div>
+                </div>
+            </main>
+
+            <%- include('includes/end.ejs') %>

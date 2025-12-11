@@ -1,0 +1,509 @@
+// ==============================================
+// PAGES - Admin Dashboard
+// ==============================================
+
+@use 'sass:color';
+@use '../abstracts' as *;
+
+// Admin Layout
+.admin-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 100vh;
+
+    @include respond-to(tablet) {
+        grid-template-columns: 1fr;
+    }
+}
+
+// Admin Sidebar
+.admin-sidebar {
+    background: $secondary;
+    color: $white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 260px;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: $z-fixed;
+    transition: $transition-base;
+    @include custom-scrollbar;
+
+    @include respond-to(tablet) {
+        transform: translateX(-100%);
+
+        &.show {
+            transform: translateX(0);
+        }
+    }
+
+    &__header {
+        padding: $spacing-xl $spacing-lg;
+        border-bottom: 1px solid rgba($white, 0.1);
+    }
+
+    &__logo {
+        display: flex;
+        align-items: center;
+        gap: $spacing-sm;
+        color: $white;
+        font-size: $font-xl;
+        font-weight: $font-bold;
+        text-decoration: none;
+
+        i {
+            color: $primary;
+        }
+    }
+
+    &__nav {
+        padding: $spacing-md 0;
+    }
+
+    &__section {
+        margin-bottom: $spacing-md;
+
+        &-title {
+            padding: $spacing-sm $spacing-lg;
+            font-size: $font-xs;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba($white, 0.4);
+        }
+    }
+
+    &__link {
+        display: flex;
+        align-items: center;
+        gap: $spacing-sm;
+        padding: $spacing-sm $spacing-lg;
+        color: rgba($white, 0.7);
+        text-decoration: none;
+        transition: $transition-base;
+        border-left: 3px solid transparent;
+
+        &:hover {
+            color: $white;
+            background: rgba($white, 0.05);
+        }
+
+        &.active {
+            color: $white;
+            background: rgba($white, 0.1);
+            border-left-color: $primary;
+        }
+
+        i {
+            width: 24px;
+            text-align: center;
+        }
+
+        .badge {
+            margin-left: auto;
+        }
+    }
+
+    &__footer {
+        padding: $spacing-lg;
+        border-top: 1px solid rgba($white, 0.1);
+        margin-top: auto;
+    }
+}
+
+// Admin Main Content
+.admin-main {
+    margin-left: 260px;
+    min-height: 100vh;
+    background: $bg-light;
+
+    @include respond-to(tablet) {
+        margin-left: 0;
+    }
+}
+
+// Admin Header
+.admin-header {
+    background: $white;
+    padding: $spacing-md $spacing-xl;
+    box-shadow: $shadow-sm;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: $z-sticky;
+
+    &__toggle {
+        display: none;
+        background: none;
+        border: none;
+        font-size: $font-xl;
+        cursor: pointer;
+        padding: $spacing-sm;
+
+        @include respond-to(tablet) {
+            display: block;
+        }
+    }
+
+    &__search {
+        flex: 1;
+        max-width: 400px;
+        margin: 0 $spacing-xl;
+
+        @include respond-to(mobile) {
+            display: none;
+        }
+    }
+
+    &__actions {
+        display: flex;
+        align-items: center;
+        gap: $spacing-md;
+    }
+
+    &__notification {
+        position: relative;
+        background: none;
+        border: none;
+        font-size: $font-xl;
+        color: $text-muted;
+        cursor: pointer;
+        padding: $spacing-sm;
+
+        &:hover {
+            color: $primary;
+        }
+    }
+
+    &__user {
+        display: flex;
+        align-items: center;
+        gap: $spacing-sm;
+        cursor: pointer;
+    }
+
+    &__avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: $border-radius-full;
+        object-fit: cover;
+    }
+
+    &__user-info {
+        @include respond-to(mobile) {
+            display: none;
+        }
+    }
+
+    &__user-name {
+        font-weight: $font-medium;
+        font-size: $font-sm;
+    }
+
+    &__user-role {
+        font-size: $font-xs;
+        color: $text-muted;
+    }
+}
+
+// Admin Content
+.admin-content {
+    padding: $spacing-xl;
+
+    @include respond-to(mobile) {
+        padding: $spacing-md;
+    }
+}
+
+// Dashboard Stats
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: $spacing-lg;
+    margin-bottom: $spacing-xl;
+}
+
+// Dashboard Charts
+.dashboard-charts {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: $spacing-lg;
+    margin-bottom: $spacing-xl;
+
+    @include respond-to(tablet) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.chart-card {
+    @include card;
+    padding: $spacing-lg;
+
+    &__header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: $spacing-lg;
+    }
+
+    &__title {
+        font-size: $font-lg;
+        font-weight: $font-semibold;
+    }
+
+    &__actions {
+        display: flex;
+        gap: $spacing-sm;
+    }
+
+    &__body {
+        height: 300px;
+    }
+}
+
+// Recent Orders Table
+.recent-orders {
+    @include card;
+
+    &__header {
+        padding: $spacing-lg;
+        border-bottom: 1px solid $border-light;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    &__title {
+        font-size: $font-lg;
+        font-weight: $font-semibold;
+    }
+}
+
+// Quick Actions
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: $spacing-md;
+    margin-bottom: $spacing-xl;
+}
+
+.quick-action {
+    @include card;
+    padding: $spacing-lg;
+    text-align: center;
+    cursor: pointer;
+    transition: $transition-base;
+    text-decoration: none;
+    color: inherit;
+
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: $shadow-lg;
+
+        .quick-action__icon {
+            transform: scale(1.1);
+        }
+    }
+
+    &__icon {
+        width: 60px;
+        height: 60px;
+        border-radius: $border-radius-lg;
+        margin: 0 auto $spacing-md;
+        @include flex-center;
+        font-size: $font-2xl;
+        transition: $transition-base;
+
+        &--primary {
+            background: $primary-light;
+            color: $primary;
+        }
+
+        &--success {
+            background: rgba($success, 0.1);
+            color: $success;
+        }
+
+        &--warning {
+            background: rgba($warning, 0.15);
+            color: color.adjust($warning, $lightness: -10%);
+        }
+
+        &--info {
+            background: rgba($info, 0.1);
+            color: $info;
+        }
+    }
+
+    &__title {
+        font-weight: $font-medium;
+        margin-bottom: $spacing-xs;
+    }
+
+    &__description {
+        font-size: $font-sm;
+        color: $text-muted;
+    }
+}
+
+// Admin Page Header
+.admin-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $spacing-xl;
+    flex-wrap: wrap;
+    gap: $spacing-md;
+
+    &__title {
+        font-size: $font-2xl;
+        font-weight: $font-bold;
+        margin-bottom: $spacing-md;
+    }
+
+    &__subtitle {
+        color: $text-muted;
+        font-size: $font-sm;
+    }
+
+    &__actions {
+        display: flex;
+        gap: $spacing-sm;
+    }
+}
+
+// Admin Form
+.admin-form {
+    @include card;
+
+    &__header {
+        padding: $spacing-lg $spacing-xl;
+        border-bottom: 1px solid $border-light;
+    }
+
+    &__title {
+        font-size: $font-xl;
+        font-weight: $font-semibold;
+        margin: 0;
+    }
+
+    &__body {
+        padding: $spacing-xl;
+    }
+
+    &__section {
+        margin-bottom: $spacing-xl;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        &-title {
+            font-size: $font-lg;
+            font-weight: $font-semibold;
+            margin-bottom: $spacing-md;
+            padding-bottom: $spacing-sm;
+            border-bottom: 1px solid $border-light;
+        }
+    }
+
+    &__row {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: $spacing-md;
+
+        @include respond-to(mobile) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__footer {
+        padding: $spacing-lg $spacing-xl;
+        border-top: 1px solid $border-light;
+        background: $bg-light;
+        display: flex;
+        justify-content: flex-end;
+        gap: $spacing-sm;
+    }
+}
+
+// Product Image Upload
+.image-upload {
+    border: 2px dashed $border-color;
+    border-radius: $border-radius-lg;
+    padding: $spacing-xl;
+    text-align: center;
+    cursor: pointer;
+    transition: $transition-base;
+
+    &:hover {
+        border-color: $primary;
+        background: $primary-light;
+    }
+
+    &__icon {
+        font-size: 3rem;
+        color: $text-muted;
+        margin-bottom: $spacing-md;
+    }
+
+    &__text {
+        color: $text-muted;
+
+        strong {
+            color: $primary;
+        }
+    }
+
+    &__hint {
+        font-size: $font-sm;
+        color: $text-muted;
+        margin-top: $spacing-sm;
+    }
+
+    input[type="file"] {
+        display: none;
+    }
+}
+
+.image-preview {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: $spacing-md;
+    margin-top: $spacing-md;
+
+    &__item {
+        position: relative;
+        aspect-ratio: 1;
+        border-radius: $border-radius-md;
+        overflow: hidden;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        &:hover .image-preview__remove {
+            opacity: 1;
+        }
+    }
+
+    &__remove {
+        position: absolute;
+        top: $spacing-xs;
+        right: $spacing-xs;
+        width: 24px;
+        height: 24px;
+        border-radius: $border-radius-full;
+        background: $danger;
+        color: $white;
+        border: none;
+        cursor: pointer;
+        @include flex-center;
+        opacity: 0;
+        transition: $transition-base;
+    }
+}
